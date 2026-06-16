@@ -1,0 +1,21 @@
+<% content_for :title, "Generating — Slidesmith" %>
+
+<div class="mx-auto max-w-lg text-center" <% unless @slideshow.failed? %>data-controller="generation-status" data-generation-status-url-value="<%= status_slideshow_path(@slideshow) %>"<% end %>>
+  <% if @slideshow.failed? %>
+    <div class="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-8">
+      <h1 class="text-xl font-bold text-white">Generation failed</h1>
+      <p class="mt-3 text-sm text-rose-200"><%= @slideshow.generation_error %></p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <%= link_to "Try again", new_slideshow_path, class: "rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500" %>
+        <%= link_to "Back to dashboard", slideshows_path, class: "rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:border-slate-500" %>
+      </div>
+    </div>
+  <% else %>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-10">
+      <div class="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-slate-700 border-t-violet-500"></div>
+      <h1 class="mt-6 text-xl font-bold text-white">Generating your slideshow...</h1>
+      <p class="mt-2 text-sm text-slate-400">This usually takes 10–20 seconds. Hang tight.</p>
+      <p class="mt-6 text-xs text-slate-500"><%= @slideshow.topic.truncate(80) %></p>
+    </div>
+  <% end %>
+</div>

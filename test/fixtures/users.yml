@@ -1,0 +1,5 @@
+one:
+  email: creator@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  generations_this_month: 0
+  last_generation_reset: <%= Date.current %>

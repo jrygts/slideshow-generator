@@ -1,0 +1,55 @@
+<% content_for :title, "Dashboard — Slidesmith" %>
+
+<div class="flex items-center justify-between">
+  <div>
+    <h1 class="text-2xl font-bold text-white">Your slideshows</h1>
+    <p class="mt-1 text-sm text-slate-400">Create, edit, and export TikTok-ready decks.</p>
+  </div>
+  <%= link_to "New Slideshow", new_slideshow_path, class: "rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500 transition" %>
+</div>
+
+<% if @slideshows.any? %>
+  <div class="mt-8 overflow-hidden rounded-2xl border border-slate-800">
+    <table class="min-w-full divide-y divide-slate-800">
+      <thead class="bg-slate-900/80">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Title</th>
+          <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Slides</th>
+          <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Last edited</th>
+          <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-400">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800 bg-slate-950/50">
+        <% @slideshows.each do |slideshow| %>
+          <tr class="hover:bg-slate-900/40 transition">
+            <td class="px-6 py-4 text-sm font-medium text-white"><%= slideshow.display_title %></td>
+            <td class="px-6 py-4 text-sm text-slate-400"><%= slideshow.slide_count %></td>
+            <td class="px-6 py-4">
+              <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset <%= status_badge_class(slideshow.status) %>">
+                <%= slideshow.status %>
+              </span>
+            </td>
+            <td class="px-6 py-4 text-sm text-slate-400"><%= time_ago_in_words(slideshow.updated_at) %> ago</td>
+            <td class="px-6 py-4 text-right text-sm">
+              <% if slideshow.generating? %>
+                <%= link_to "View", status_slideshow_path(slideshow), class: "text-violet-400 hover:text-violet-300" %>
+              <% else %>
+                <%= link_to "Edit", edit_slideshow_path(slideshow), class: "text-violet-400 hover:text-violet-300" %>
+                <%= link_to "Delete", slideshow_path(slideshow), data: { turbo_method: :delete, turbo_confirm: "Delete this slideshow?" }, class: "ml-4 text-rose-400 hover:text-rose-300" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="mt-12 rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 px-8 py-16 text-center">
+    <h2 class="text-xl font-semibold text-white">Create your first slideshow</h2>
+    <p class="mx-auto mt-2 max-w-md text-sm text-slate-400">
+      Try topics like "5 productivity hacks that actually work" or "Why most people fail at budgeting".
+    </p>
+    <%= link_to "New Slideshow", new_slideshow_path, class: "mt-6 inline-block rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-500 transition" %>
+  </div>
+<% end %>
