@@ -1,11 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
 const PRESET_CLASSES = {
-  dark_gradient: "bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white",
-  neon_cyberpunk: "bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 text-white",
-  warm_paper: "bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100 text-stone-900",
-  vibrant_energy: "bg-gradient-to-br from-rose-500 via-orange-500 to-yellow-400 text-white",
-  minimal_light: "bg-white text-slate-900"
+  dark_gradient: "bg-gradient-to-br from-[#040404] via-[#0a0a0c] to-[#397684] text-[#f5f5f7]",
+  neon_cyberpunk: "bg-gradient-to-br from-[#040404] via-[#397684] to-[#0a0a0c] text-[#f5f5f7]",
+  warm_paper: "bg-gradient-to-br from-[#de8c9d]/35 via-[#f5f5f7] to-[#de8c9d]/20 text-[#040404]",
+  vibrant_energy: "bg-gradient-to-br from-[#fe2858] via-[#de8c9d] to-[#2af0ea] text-[#040404]",
+  minimal_light: "bg-[#f5f5f7] text-[#040404]"
 }
 
 export default class extends Controller {
@@ -88,12 +88,7 @@ export default class extends Controller {
 
   updateTabs() {
     this.slideTabTargets.forEach((tab, i) => {
-      const active = i === this.activeIndexValue
-      tab.classList.toggle("bg-violet-600/30", active)
-      tab.classList.toggle("text-violet-100", active)
-      tab.classList.toggle("ring-1", active)
-      tab.classList.toggle("ring-violet-500/50", active)
-      tab.classList.toggle("text-slate-400", !active)
+      tab.classList.toggle("glass-slide-tab-active", i === this.activeIndexValue)
     })
   }
 

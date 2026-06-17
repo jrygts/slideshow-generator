@@ -19,23 +19,28 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-full bg-slate-950 text-slate-100 antialiased">
+  <body>
     <% if user_signed_in? %>
-      <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <%= link_to "Slidesmith", authenticated_root_path, class: "text-xl font-bold tracking-tight text-white" %>
-          <div class="flex items-center gap-4">
+      <nav class="glass-nav">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <%= link_to authenticated_root_path, class: "flex items-center gap-2.5 group" do %>
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl text-sm font-bold text-accent-cyan liquid-glass-subtle !rounded-xl !p-0" style="box-shadow: 0 0 16px rgba(42,240,234,0.2)">S</span>
+            <span class="glass-heading text-lg group-hover:text-accent-cyan transition-colors duration-200">Slidesmith</span>
+          <% end %>
+          <div class="flex items-center gap-3">
             <% if current_user_quota_remaining %>
-              <span class="hidden text-sm text-slate-400 sm:inline"><%= current_user_quota_remaining %> generations left</span>
+              <span class="liquid-pill liquid-pill-accent hidden sm:inline-flex">
+                <%= current_user_quota_remaining %> generations left
+              </span>
             <% end %>
-            <%= link_to "New Slideshow", new_slideshow_path, class: "rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500 transition" %>
+            <%= link_to "New Slideshow", new_slideshow_path, class: "glass-btn-primary !px-5 !py-2 !text-sm" %>
             <div class="relative group">
-              <button type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-slate-800 text-sm font-medium text-slate-200">
+              <button type="button" class="glass-avatar">
                 <%= current_user.email.first.upcase %>
               </button>
-              <div class="invisible absolute right-0 mt-2 w-48 rounded-lg border border-slate-700 bg-slate-900 py-1 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100">
-                <%= link_to "Settings", settings_path, class: "block px-4 py-2 text-sm text-slate-300 hover:bg-slate-800" %>
-                <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "block w-full px-4 py-2 text-left text-sm text-slate-300 hover:bg-slate-800" %>
+              <div class="invisible absolute right-0 mt-2 w-48 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 glass-dropdown">
+                <%= link_to "Settings", settings_path, class: "glass-dropdown-item" %>
+                <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "glass-dropdown-item" %>
               </div>
             </div>
           </div>
@@ -44,17 +49,17 @@
     <% end %>
 
     <% if notice.present? %>
-      <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-        <p class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"><%= notice %></p>
+      <div class="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+        <p class="glass-flash-notice liquid-enter"><%= notice %></p>
       </div>
     <% end %>
     <% if alert.present? %>
-      <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-        <p class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"><%= alert %></p>
+      <div class="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+        <p class="glass-flash-alert liquid-enter"><%= alert %></p>
       </div>
     <% end %>
 
-    <main class="<%= content_for?(:full_width) ? '' : 'mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8' %>">
+    <main class="<%= content_for?(:full_width) ? '' : 'mx-auto max-w-6xl px-4 py-8 sm:px-6' %>">
       <%= yield %>
     </main>
   </body>

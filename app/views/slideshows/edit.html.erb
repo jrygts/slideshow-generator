@@ -5,7 +5,7 @@
 <% slide = @slideshow.slides[active_slide] || {} %>
 
 <div
-  class="flex h-[calc(100vh-5rem)] flex-col lg:flex-row"
+  class="flex h-[calc(100vh-4.5rem)] flex-col lg:flex-row"
   data-controller="slide-editor slide-export"
   data-slide-editor-slideshow-id-value="<%= @slideshow.id %>"
   data-slide-editor-save-url-value="<%= slideshow_path(@slideshow) %>"
@@ -13,154 +13,121 @@
   data-slide-export-caption-value="<%= @slideshow.suggested_caption.to_s %>"
   data-slide-export-title-value="<%= @slideshow.display_title %>"
 >
-  <!-- Sidebar -->
-  <aside class="flex w-full flex-col border-b border-slate-800 bg-slate-900/50 lg:w-64 lg:border-b-0 lg:border-r">
-    <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-      <h2 class="text-sm font-semibold text-slate-300">Slides</h2>
-      <%= button_to "Add", slideshow_path(@slideshow, slide_action: "add"), method: :patch, class: "rounded-md bg-slate-800 px-2 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700" %>
+  <aside class="glass-sidebar flex w-full flex-col border-b lg:w-64 lg:border-b-0 lg:border-r">
+    <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+      <h2 class="text-sm font-semibold text-secondary">Slides</h2>
+      <%= button_to "Add", slideshow_path(@slideshow, slide_action: "add"), method: :patch, class: "glass-btn-ghost" %>
     </div>
-    <ul class="flex-1 overflow-y-auto p-2 space-y-1" data-slide-editor-target="slideList">
+    <ul class="flex-1 space-y-1 overflow-y-auto p-2" data-slide-editor-target="slideList">
       <% @slideshow.slides.each_with_index do |s, i| %>
         <li>
           <button
             type="button"
-            class="w-full rounded-lg px-3 py-2 text-left text-sm transition <%= i == active_slide ? 'bg-violet-600/30 text-violet-100 ring-1 ring-violet-500/50' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200' %>"
+            class="glass-slide-tab <%= 'glass-slide-tab-active' if i == active_slide %>"
             data-action="slide-editor#selectSlide"
             data-slide-editor-index-param="<%= i %>"
             data-slide-editor-target="slideTab"
           >
-            <span class="text-xs text-slate-500"><%= i + 1 %></span>
+            <span class="text-xs text-muted"><%= i + 1 %></span>
             <span class="block truncate font-medium"><%= s["title"].presence || "Untitled" %></span>
           </button>
         </li>
       <% end %>
     </ul>
-    <div class="border-t border-slate-800 p-3 space-y-2">
-      <%= button_to "↑ Up", slideshow_path(@slideshow, slide_action: "move_up", slide_index: active_slide), method: :patch, class: "w-full rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700" %>
-      <%= button_to "↓ Down", slideshow_path(@slideshow, slide_action: "move_down", slide_index: active_slide), method: :patch, class: "w-full rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700" %>
-      <%= button_to "Duplicate", slideshow_path(@slideshow, slide_action: "duplicate", slide_index: active_slide), method: :patch, class: "w-full rounded-md bg-slate-800 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-700" %>
-      <%= button_to "Delete", slideshow_path(@slideshow, slide_action: "delete", slide_index: active_slide), method: :patch, form: { data: { turbo_confirm: "Delete this slide?" } }, class: "w-full rounded-md bg-rose-900/50 px-3 py-1.5 text-xs text-rose-300 hover:bg-rose-900" %>
+    <div class="space-y-2 border-t border-white/10 p-3">
+      <%= button_to "↑ Up", slideshow_path(@slideshow, slide_action: "move_up", slide_index: active_slide), method: :patch, class: "glass-btn-ghost w-full" %>
+      <%= button_to "↓ Down", slideshow_path(@slideshow, slide_action: "move_down", slide_index: active_slide), method: :patch, class: "glass-btn-ghost w-full" %>
+      <%= button_to "Duplicate", slideshow_path(@slideshow, slide_action: "duplicate", slide_index: active_slide), method: :patch, class: "glass-btn-ghost w-full" %>
+      <%= button_to "Delete", slideshow_path(@slideshow, slide_action: "delete", slide_index: active_slide), method: :patch, form: { data: { turbo_confirm: "Delete this slide?" } }, class: "glass-btn-danger w-full" %>
     </div>
   </aside>
 
-  <!-- Editor + Preview -->
   <div class="flex flex-1 flex-col overflow-hidden lg:flex-row">
-    <section class="flex-1 overflow-y-auto border-b border-slate-800 p-6 lg:border-b-0 lg:border-r">
+    <section class="flex-1 overflow-y-auto border-b border-white/10 p-6 lg:border-b-0 lg:border-r">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex-1 min-w-0">
+        <div class="min-w-0 flex-1">
           <input
             type="text"
             value="<%= @slideshow.title %>"
             placeholder="Slideshow title"
-            class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-lg font-semibold text-white focus:border-violet-500 focus:outline-none"
+            class="glass-input !text-lg font-semibold"
             data-slide-editor-target="deckTitle"
             data-action="input->slide-editor#scheduleSave"
           >
         </div>
-        <span class="text-xs text-slate-500" data-slide-editor-target="saveStatus"></span>
+        <span class="text-xs text-muted" data-slide-editor-target="saveStatus"></span>
       </div>
 
       <div class="space-y-5">
         <div>
-          <label class="block text-sm font-medium text-slate-300">Slide title</label>
-          <input
-            type="text"
-            value="<%= slide['title'] %>"
-            class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-violet-500 focus:outline-none"
-            data-slide-editor-target="title"
-            data-action="input->slide-editor#updateField input->slide-editor#scheduleSave"
-          >
+          <label class="glass-label">Slide title</label>
+          <input type="text" value="<%= slide['title'] %>" class="glass-input mt-1"
+            data-slide-editor-target="title" data-action="input->slide-editor#updateField input->slide-editor#scheduleSave">
         </div>
-
         <div>
-          <label class="block text-sm font-medium text-slate-300">Bullet points</label>
-          <textarea
-            rows="5"
-            class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-violet-500 focus:outline-none"
-            placeholder="One bullet per line"
-            data-slide-editor-target="bullets"
-            data-action="input->slide-editor#updateField input->slide-editor#scheduleSave"
+          <label class="glass-label">Bullet points</label>
+          <textarea rows="5" class="glass-input mt-1" placeholder="One bullet per line"
+            data-slide-editor-target="bullets" data-action="input->slide-editor#updateField input->slide-editor#scheduleSave"
           ><%= Array(slide['bullets']).join("\n") %></textarea>
         </div>
-
         <div>
-          <label class="block text-sm font-medium text-slate-300">Visual style</label>
-          <select
-            class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-violet-500 focus:outline-none"
-            data-slide-editor-target="visualPreset"
-            data-action="change->slide-editor#updateField change->slide-editor#scheduleSave"
-          >
+          <label class="glass-label">Visual style</label>
+          <select class="glass-input mt-1" data-slide-editor-target="visualPreset"
+            data-action="change->slide-editor#updateField change->slide-editor#scheduleSave">
             <% visual_preset_options.each do |label, key| %>
               <option value="<%= key %>" <%= 'selected' if slide['visual_preset'] == key %>><%= label %></option>
             <% end %>
           </select>
         </div>
-
         <div>
-          <label class="block text-sm font-medium text-slate-300">Visual direction (optional)</label>
-          <textarea
-            rows="2"
-            class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-white focus:border-violet-500 focus:outline-none"
-            data-slide-editor-target="visualDirection"
+          <label class="glass-label">Visual direction (optional)</label>
+          <textarea rows="2" class="glass-input mt-1" data-slide-editor-target="visualDirection"
             data-action="input->slide-editor#updateField input->slide-editor#scheduleSave"
           ><%= slide['visual_direction'] %></textarea>
         </div>
       </div>
 
       <% if @slideshow.generation_tips.present? %>
-        <div class="mt-6 rounded-xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-200">
-          <strong class="text-violet-100">Tips:</strong> <%= @slideshow.generation_tips %>
+        <div class="glass-tips mt-6">
+          <strong class="text-accent-cyan">Tips:</strong> <%= @slideshow.generation_tips %>
         </div>
       <% end %>
     </section>
 
-    <section class="flex w-full flex-col items-center bg-slate-950 p-6 lg:w-[420px]">
+    <section class="flex w-full flex-col items-center p-6 lg:w-[420px] liquid-glass-subtle !rounded-none">
       <div class="mb-4 flex w-full flex-wrap gap-2">
-        <%= link_to "← Dashboard", slideshows_path, class: "rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-400 hover:border-slate-500" %>
-        <%= button_to "Regenerate deck", regenerate_slideshow_path(@slideshow), method: :post, form: { data: { turbo_confirm: "This replaces all slides. Continue?" } }, class: "rounded-lg border border-rose-500/40 px-3 py-1.5 text-xs text-rose-300 hover:bg-rose-500/10" %>
-        <button
-          type="button"
-          class="ml-auto rounded-lg bg-violet-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-violet-500"
-          data-action="slide-export#exportAll"
-        >
+        <%= link_to "← Dashboard", slideshows_path, class: "glass-btn-ghost" %>
+        <%= button_to "Regenerate deck", regenerate_slideshow_path(@slideshow), method: :post,
+            form: { data: { turbo_confirm: "This replaces all slides. Continue?" } }, class: "glass-btn-danger" %>
+        <button type="button" class="glass-btn-primary ml-auto !px-4 !py-1.5 !text-xs" data-action="slide-export#exportAll">
           Export PNGs + Caption
         </button>
       </div>
 
-      <!-- 9:16 Preview -->
       <div
-        class="aspect-[9/16] w-full max-w-[280px] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-slate-700 <%= slide_preview_classes(slide['visual_preset']) %>"
-        data-slide-editor-target="preview"
-        data-slide-export-target="preview"
+        class="aspect-[9/16] w-full max-w-[280px] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15 <%= slide_preview_classes(slide['visual_preset']) %>"
+        data-slide-editor-target="preview" data-slide-export-target="preview"
       >
         <div class="flex h-full flex-col justify-center px-6 py-10">
           <h3 class="text-center text-xl font-bold leading-tight sm:text-2xl" data-slide-editor-target="previewTitle"><%= slide['title'] %></h3>
           <ul class="mt-6 space-y-3 text-sm leading-relaxed sm:text-base" data-slide-editor-target="previewBullets">
             <% Array(slide['bullets']).each do |bullet| %>
-              <li class="flex gap-2">
-                <span class="opacity-60">•</span>
-                <span><%= bullet %></span>
-              </li>
+              <li class="flex gap-2"><span class="opacity-60">•</span><span><%= bullet %></span></li>
             <% end %>
           </ul>
         </div>
       </div>
 
       <div class="mt-6 w-full max-w-[280px]">
-        <label class="block text-xs font-medium text-slate-400">Suggested caption</label>
-        <textarea
-          rows="3"
-          class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-300 focus:border-violet-500 focus:outline-none"
-          data-slide-editor-target="caption"
-          data-slide-export-target="caption"
-          data-action="input->slide-editor#scheduleSave"
+        <label class="block text-xs font-medium text-muted">Suggested caption</label>
+        <textarea rows="3" class="glass-input mt-1 !text-xs" data-slide-editor-target="caption"
+          data-slide-export-target="caption" data-action="input->slide-editor#scheduleSave"
         ><%= @slideshow.suggested_caption %></textarea>
-        <button type="button" class="mt-2 text-xs text-violet-400 hover:text-violet-300" data-action="slide-export#copyCaption">Copy caption</button>
+        <button type="button" class="glass-link mt-2 text-xs" data-action="slide-export#copyCaption">Copy caption</button>
       </div>
     </section>
   </div>
 
-  <!-- Hidden slide data for JS -->
   <script type="application/json" data-slide-editor-target="slidesData"><%= raw @slideshow.slides.to_json %></script>
   <div class="hidden" data-slide-export-target="exportContainer"></div>
 </div>

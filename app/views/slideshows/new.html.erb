@@ -1,8 +1,10 @@
 <% content_for :title, "New Slideshow — Slidesmith" %>
 
-<div class="mx-auto max-w-2xl">
-  <h1 class="text-2xl font-bold text-white">Create a slideshow</h1>
-  <p class="mt-1 text-sm text-slate-400">Describe your topic and we'll generate TikTok-ready slides.</p>
+<div class="mx-auto max-w-2xl liquid-enter">
+  <h1 class="glass-heading text-3xl">Create a slideshow</h1>
+  <p class="mt-2 text-sm glass-subtext">Describe your topic and we'll generate TikTok-ready slides.</p>
 
-  <%= render "form", slideshow: @slideshow %>
+  <div class="liquid-glass-strong mt-8 p-8 sm:p-10">
+    <%= render "form", slideshow: @slideshow %>
+  </div>
 </div>

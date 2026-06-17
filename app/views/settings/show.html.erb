@@ -1,35 +1,35 @@
 <% content_for :title, "Settings — Slidesmith" %>
 
-<div class="mx-auto max-w-xl">
-  <h1 class="text-2xl font-bold text-white">Settings</h1>
-  <p class="mt-1 text-sm text-slate-400">Manage your API key and view usage.</p>
+<div class="mx-auto max-w-xl liquid-enter">
+  <h1 class="glass-heading text-3xl">Settings</h1>
+  <p class="mt-2 text-sm glass-subtext">Manage your API key and view usage.</p>
 
-  <div class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+  <div class="liquid-glass mt-6 p-6">
     <h2 class="font-semibold text-white">Usage</h2>
     <% if @user.using_own_api_key? %>
-      <p class="mt-2 text-sm text-emerald-300">Using your own OpenRouter API key — unlimited generations.</p>
+      <p class="mt-2 text-sm text-accent-cyan">Using your own OpenRouter API key — unlimited generations.</p>
     <% else %>
-      <p class="mt-2 text-sm text-slate-400">
-        <span class="text-2xl font-bold text-white"><%= @user.generations_remaining %></span>
+      <p class="mt-2 text-sm glass-subtext">
+        <span class="text-3xl font-bold text-accent-cyan"><%= @user.generations_remaining %></span>
         of <%= Slidesmith::FREE_TIER_MONTHLY_LIMIT %> free generations remaining this month.
       </p>
     <% end %>
   </div>
 
   <%= form_with model: @user, url: settings_path, method: :patch, class: "mt-6 space-y-4" do |f| %>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
+    <div class="liquid-glass p-6">
       <h2 class="font-semibold text-white">OpenRouter API key</h2>
-      <p class="mt-1 text-sm text-slate-400">Bring your own key for unlimited generations. Stored encrypted.</p>
+      <p class="mt-1 text-sm glass-subtext">Bring your own key for unlimited generations. Stored encrypted.</p>
       <% if @user.openrouter_api_key.present? %>
-        <p class="mt-3 text-sm text-emerald-400">API key saved. Enter a new key below to replace it.</p>
+        <p class="mt-3 text-sm text-accent-cyan">API key saved. Enter a new key below to replace it.</p>
       <% end %>
       <%= f.password_field :openrouter_api_key,
           placeholder: "sk-or-...",
           autocomplete: "off",
-          class: "mt-4 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder-slate-500 focus:border-violet-500 focus:outline-none" %>
-      <p class="mt-2 text-xs text-slate-500">Leave blank to keep existing key. Enter a new key to replace it.</p>
+          class: "glass-input mt-4" %>
+      <p class="mt-2 text-xs text-muted">Leave blank to keep existing key. Enter a new key to replace it.</p>
     </div>
 
-    <%= f.submit "Save settings", class: "rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-500 cursor-pointer" %>
+    <%= f.submit "Save settings", class: "glass-btn-primary cursor-pointer" %>
   <% end %>
 </div>

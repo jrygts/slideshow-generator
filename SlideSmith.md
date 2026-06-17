@@ -1,0 +1,1 @@
+context/second-brain/01 Projects/SlideSmith.md
