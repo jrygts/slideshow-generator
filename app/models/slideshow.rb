@@ -2,13 +2,16 @@
 
 class Slideshow < ApplicationRecord
   STATUSES = %w[draft generating ready failed].freeze
+  CURATION_STATUSES = %w[generated keep discard scheduled].freeze
 
   belongs_to :user
+  belongs_to :generation, optional: true
 
   validates :topic, presence: true, length: { maximum: 500 }
   validates :tone, presence: true
   validates :num_slides, numericality: { only_integer: true, in: 3..15 }
   validates :status, inclusion: { in: STATUSES }
+  validates :curation_status, inclusion: { in: CURATION_STATUSES }
 
   before_validation :normalize_slides_json
 
@@ -54,6 +57,26 @@ class Slideshow < ApplicationRecord
 
   def mark_failed!(message)
     update!(status: "failed", generation_error: message)
+  end
+
+  def keep!
+    update!(curation_status: "keep")
+  end
+
+  def discard!
+    update!(curation_status: "discard")
+  end
+
+  def kept?
+    curation_status == "keep"
+  end
+
+  def discarded?
+    curation_status == "discard"
+  end
+
+  def hook_text
+    hook.presence || slides.first&.dig("title").to_s
   end
 
   private

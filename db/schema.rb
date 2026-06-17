@@ -10,12 +10,30 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_16_210354) do
-  create_table "slideshows", force: :cascade do |t|
+ActiveRecord::Schema[8.1].define(version: 2026_06_17_020825) do
+  create_table "generations", force: :cascade do |t|
+    t.integer "completed_variants", default: 0, null: false
     t.datetime "created_at", null: false
     t.text "extra_context"
     t.string "generation_error"
+    t.integer "num_slides", default: 7, null: false
+    t.integer "num_variants", default: 1, null: false
+    t.string "status", default: "pending", null: false
+    t.string "tone"
+    t.text "topic", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_generations_on_user_id"
+  end
+
+  create_table "slideshows", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "curation_status", default: "generated", null: false
+    t.text "extra_context"
+    t.string "generation_error"
+    t.integer "generation_id"
     t.text "generation_tips"
+    t.string "hook"
     t.datetime "last_generated_at"
     t.integer "num_slides", default: 7, null: false
     t.json "slides_json", default: [], null: false
@@ -26,6 +44,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_16_210354) do
     t.text "topic"
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.index ["generation_id"], name: "index_slideshows_on_generation_id"
     t.index ["user_id"], name: "index_slideshows_on_user_id"
   end
 
@@ -44,5 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_16_210354) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "generations", "users"
+  add_foreign_key "slideshows", "generations"
   add_foreign_key "slideshows", "users"
 end

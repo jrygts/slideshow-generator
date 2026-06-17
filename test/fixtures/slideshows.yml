@@ -6,3 +6,28 @@ one:
   num_slides: 5
   slides_json: []
   status: draft
+
+variant_ready:
+  user: one
+  generation: processing_batch
+  title: Wake up earlier
+  topic: Morning routine hacks
+  tone: Hype / Motivational
+  num_slides: 7
+  hook: Wake up earlier
+  slides_json:
+    - title: Wake up earlier
+      bullets: ["Set one alarm", "No snooze"]
+      visual_preset: dark_gradient
+  status: ready
+  curation_status: generated
+
+variant_generating:
+  user: one
+  generation: processing_batch
+  topic: Morning routine hacks
+  tone: Hype / Motivational
+  num_slides: 7
+  slides_json: []
+  status: generating
+  curation_status: generated

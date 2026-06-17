@@ -6,6 +6,7 @@ class User < ApplicationRecord
 
   encrypts :openrouter_api_key
 
+  has_many :generations, dependent: :destroy
   has_many :slideshows, dependent: :destroy
 
   def using_own_api_key?

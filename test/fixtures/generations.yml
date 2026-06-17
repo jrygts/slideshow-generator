@@ -1,0 +1,17 @@
+pending_batch:
+  user: one
+  topic: Five tips for better sleep
+  tone: Educational
+  num_slides: 5
+  num_variants: 3
+  status: pending
+  completed_variants: 0
+
+processing_batch:
+  user: one
+  topic: Morning routine hacks
+  tone: Hype / Motivational
+  num_slides: 7
+  num_variants: 2
+  status: processing
+  completed_variants: 1
