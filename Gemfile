@@ -17,7 +17,7 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem "ruby-openai", "~> 8.1"
 gem "tailwindcss-rails", "~> 4.2"
 
